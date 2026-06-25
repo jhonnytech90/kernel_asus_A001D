@@ -2062,6 +2062,7 @@ static int mdp3_get_metadata(struct msm_fb_data_type *mfd,
 			return ret;
 		}
 		break;
+#ifdef CONFIG_ION
 	case metadata_op_get_ion_fd:
 		if (mfd->fb_ion_handle &&  mfd->fb_ion_client) {
 			get_dma_buf(mfd->fbmem_buf);
@@ -2075,6 +2076,7 @@ static int mdp3_get_metadata(struct msm_fb_data_type *mfd,
 			}
 		}
 		break;
+#endif
 	default:
 		pr_warn("Unsupported request to MDP GET  META IOCTL.\n");
 		ret = -EINVAL;

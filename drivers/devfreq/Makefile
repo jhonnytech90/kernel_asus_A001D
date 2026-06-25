@@ -1,3 +1,4 @@
+CFLAGS_arm-memlat-mon.o += -Wno-error
 CFLAGS_devfreq_trace.o		:= -I$(src)
 
 obj-$(CONFIG_PM_DEVFREQ)	+= devfreq.o

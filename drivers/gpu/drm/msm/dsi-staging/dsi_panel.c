@@ -341,6 +341,7 @@ static int dsi_panel_bl_register(struct dsi_panel *panel)
 					panel->name);
 			rc = -EINVAL;
 		} else {
+#ifdef CONFIG_LEDS_TRIGGERS
 			read_lock(&bl->wled->leddev_list_lock);
 			if (list_empty(&bl->wled->led_cdevs))
 				rc = -EPROBE_DEFER;
@@ -351,6 +352,7 @@ static int dsi_panel_bl_register(struct dsi_panel *panel)
 					panel->name, bl->wled->name);
 				led_trigger_unregister_simple(bl->wled);
 			}
+#endif
 		}
 
 		break;

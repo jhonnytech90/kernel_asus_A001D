@@ -167,6 +167,9 @@ static inline ktime_t tick_nohz_get_sleep_length(void)
 static inline u64 get_cpu_idle_time_us(int cpu, u64 *unused) { return -1; }
 static inline u64 get_cpu_iowait_time_us(int cpu, u64 *unused) { return -1; }
 # endif /* !CONFIG_NO_HZ_COMMON */
+# ifndef CONFIG_NO_HZ_COMMON
+static inline void hotplug_cpu__broadcast_tick_pull(int dead_cpu) { }
+# endif
 
 #ifdef CONFIG_NO_HZ_FULL
 extern bool tick_nohz_full_running;

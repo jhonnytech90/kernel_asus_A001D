@@ -2509,7 +2509,9 @@ static int mdp3_debug_dump_stats_show(struct seq_file *s, void *v)
 
 	return 0;
 }
+#ifdef CONFIG_DEBUG_FS
 DEFINE_MDSS_DEBUGFS_SEQ_FOPS(mdp3_debug_dump_stats);
+#endif
 
 static void mdp3_debug_enable_clock(int on)
 {
@@ -2550,8 +2552,10 @@ static int mdp3_debug_init(struct platform_device *pdev)
 	if (!mdd)
 		return -EINVAL;
 
+#ifdef CONFIG_DEBUG_FS
 	debugfs_create_file("stat", 0644, mdd->root, mdp3_res,
 				&mdp3_debug_dump_stats_fops);
+#endif
 
 	rc = mdss_debug_register_base(NULL, mdp3_res->mdp_base ,
 					mdp3_res->mdp_reg_size, NULL);

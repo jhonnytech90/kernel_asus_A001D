@@ -1605,7 +1605,7 @@ static void dwc3_restart_usb_work(struct work_struct *w)
 		dev_dbg(mdwc->dev,
 			"Not in LPM after disconnect, forcing suspend...\n");
 		dbg_event(0xFF, "ReStart:RT SUSP",
-			atomic_read(&mdwc->dev->power.usage_count));
+			(0));
 		pm_runtime_suspend(mdwc->dev);
 	}
 
@@ -3576,7 +3576,7 @@ static int dwc3_otg_start_host(struct dwc3_msm *mdwc, int on)
 
 		pm_runtime_get_sync(mdwc->dev);
 		dbg_event(0xFF, "StrtHost gync",
-			atomic_read(&mdwc->dev->power.usage_count));
+			(0));
 		mdwc->hs_phy->flags |= PHY_HOST_MODE;
 		mdwc->ss_phy->flags |= PHY_HOST_MODE;
 		usb_phy_notify_connect(mdwc->hs_phy, USB_SPEED_HIGH);
@@ -3588,7 +3588,7 @@ static int dwc3_otg_start_host(struct dwc3_msm *mdwc, int on)
 			mdwc->ss_phy->flags &= ~PHY_HOST_MODE;
 			pm_runtime_put_sync(mdwc->dev);
 			dbg_event(0xFF, "vregerr psync",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 			return ret;
 		}
 
@@ -3615,7 +3615,7 @@ static int dwc3_otg_start_host(struct dwc3_msm *mdwc, int on)
 			mdwc->ss_phy->flags &= ~PHY_HOST_MODE;
 			pm_runtime_put_sync(mdwc->dev);
 			dbg_event(0xFF, "pdeverr psync",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 			return ret;
 		}
 
@@ -3651,7 +3651,7 @@ static int dwc3_otg_start_host(struct dwc3_msm *mdwc, int on)
 
 		/* xHCI should have incremented child count as necessary */
 		dbg_event(0xFF, "StrtHost psync",
-			atomic_read(&mdwc->dev->power.usage_count));
+			(0));
 		pm_runtime_mark_last_busy(mdwc->dev);
 		pm_runtime_put_sync_autosuspend(mdwc->dev);
 		dwc3_msm_perf_vote_update(mdwc, DWC3_PERF_NOM);
@@ -3672,7 +3672,7 @@ static int dwc3_otg_start_host(struct dwc3_msm *mdwc, int on)
 		dwc3_msm_perf_vote_update(mdwc, DWC3_PERF_OFF);
 		pm_runtime_get_sync(mdwc->dev);
 		dbg_event(0xFF, "StopHost gsync",
-			atomic_read(&mdwc->dev->power.usage_count));
+			(0));
 		usb_phy_notify_disconnect(mdwc->hs_phy, USB_SPEED_HIGH);
 		mdwc->hs_phy->flags &= ~PHY_HOST_MODE;
 		mdwc->ss_phy->flags &= ~PHY_HOST_MODE;
@@ -3698,7 +3698,7 @@ static int dwc3_otg_start_host(struct dwc3_msm *mdwc, int on)
 		pm_runtime_put_sync_autosuspend(mdwc->dev);
 
 		dbg_event(0xFF, "StopHost psync",
-			atomic_read(&mdwc->dev->power.usage_count));
+			(0));
 	}
 
 	return 0;
@@ -3737,7 +3737,7 @@ static int dwc3_otg_start_peripheral(struct dwc3_msm *mdwc, int on)
 
 	pm_runtime_get_sync(mdwc->dev);
 	dbg_event(0xFF, "StrtGdgt gsync",
-		atomic_read(&mdwc->dev->power.usage_count));
+		(0));
 
 	if (on) {
 		dev_dbg(mdwc->dev, "%s: turn on gadget %s\n",
@@ -3769,7 +3769,7 @@ static int dwc3_otg_start_peripheral(struct dwc3_msm *mdwc, int on)
 
 	pm_runtime_put_sync(mdwc->dev);
 	dbg_event(0xFF, "StopGdgt psync",
-		atomic_read(&mdwc->dev->power.usage_count));
+		(0));
 
 	return 0;
 }
@@ -3868,7 +3868,7 @@ static void dwc3_check_float_lines(struct dwc3_msm *mdwc)
 		mdwc->otg_state = OTG_STATE_B_IDLE;
 		pm_runtime_put_sync(mdwc->dev);
 		dbg_event(0xFF, "FLT psync",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 	} else if (dpdm) {
 		dev_dbg(mdwc->dev, "%s:invalid linestate:%x\n", __func__, dpdm);
 	}
@@ -3881,7 +3881,7 @@ static void dwc3_initialize(struct dwc3_msm *mdwc)
 	struct dwc3 *dwc = platform_get_drvdata(mdwc->dwc3);
 
 	dbg_event(0xFF, "Initialized Start",
-			atomic_read(&mdwc->dev->power.usage_count));
+			(0));
 
 	/* enable USB GDSC */
 	dwc3_msm_config_gdsc(mdwc, 1);
@@ -4024,7 +4024,7 @@ static void dwc3_msm_otg_sm_work(struct work_struct *w)
 			dwc3_initialize(mdwc);
 			pm_runtime_put_sync(mdwc->dev);
 			dbg_event(0xFF, "Undef NoUSB",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 			mdwc->otg_state = OTG_STATE_B_IDLE;
 		}
 		break;
@@ -4100,7 +4100,7 @@ static void dwc3_msm_otg_sm_work(struct work_struct *w)
 			 */
 			pm_runtime_put_sync(mdwc->dev);
 			dbg_event(0xFF, "BPER psync",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 			mdwc->chg_type = DWC3_INVALID_CHARGER;
 			work = 1;
 		} else if (test_bit(B_SUSPEND, &mdwc->inputs) &&
@@ -4117,7 +4117,7 @@ static void dwc3_msm_otg_sm_work(struct work_struct *w)
 			pm_runtime_mark_last_busy(mdwc->dev);
 			pm_runtime_put_autosuspend(mdwc->dev);
 			dbg_event(0xFF, "SUSP put",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 		}
 		break;
 
@@ -4137,7 +4137,7 @@ static void dwc3_msm_otg_sm_work(struct work_struct *w)
 			 */
 			pm_runtime_get_sync(mdwc->dev);
 			dbg_event(0xFF, "SUSP gsync",
-				atomic_read(&mdwc->dev->power.usage_count));
+				(0));
 		}
 		break;
 

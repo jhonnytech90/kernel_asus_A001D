@@ -1729,7 +1729,7 @@ static void dwc3_gadget_wakeup_work(struct work_struct *w)
 	}
 	retry_count = 0;
 	dbg_event(0xFF, "Gdgwake gsyn",
-		atomic_read(&dwc->dev->power.usage_count));
+		(0));
 
 	ret = dwc3_gadget_wakeup_int(dwc);
 
@@ -1740,7 +1740,7 @@ static void dwc3_gadget_wakeup_work(struct work_struct *w)
 
 	pm_runtime_put_noidle(dwc->dev);
 	dbg_event(0xFF, "Gdgwake put",
-		atomic_read(&dwc->dev->power.usage_count));
+		(0));
 }
 
 static int dwc3_gadget_wakeup_int(struct dwc3 *dwc)
@@ -2038,7 +2038,7 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
 
 	pm_runtime_get_sync(dwc->dev);
 	dbg_event(0xFF, "Pullup gsync",
-		atomic_read(&dwc->dev->power.usage_count));
+		(0));
 
 	spin_lock_irqsave(&dwc->lock, flags);
 
@@ -2059,7 +2059,7 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
 	pm_runtime_mark_last_busy(dwc->dev);
 	pm_runtime_put_autosuspend(dwc->dev);
 	dbg_event(0xFF, "Pullup put",
-		atomic_read(&dwc->dev->power.usage_count));
+		(0));
 
 	return ret;
 }
